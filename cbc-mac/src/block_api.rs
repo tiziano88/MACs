@@ -1,4 +1,7 @@
-use cipher::{BlockCipherEncBackend, BlockCipherEncClosure, BlockCipherEncrypt};
+     buf[i] ^= data[i];
+    }
+}
+nd, BlockCipherEncClosure, BlockCipherEncrypt};
 use core::fmt;
 use digest::{
     MacMarker, Output, OutputSizeUser, Reset,
@@ -162,6 +165,4 @@ impl<C> ZeroizeOnDrop for CbcMacCore<C> where
 #[inline(always)]
 fn xor<N: ArraySize>(buf: &mut Array<u8, N>, data: &Array<u8, N>) {
     for i in 0..N::USIZE {
-        buf[i] ^= data[i];
-    }
-}
+   

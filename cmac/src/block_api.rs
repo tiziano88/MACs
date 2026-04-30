@@ -1,5 +1,10 @@
-use cipher::{BlockCipherEncBackend, BlockCipherEncClosure, BlockCipherEncrypt};
-use core::fmt;
+elf>: Dbl,
+{
+    fn dbl(block: Block<Self>) -> Block<Self> {
+        block.dbl()
+    }
+}
+:fmt;
 use dbl::Dbl;
 use digest::{
     MacMarker, Output, OutputSizeUser, Reset,
@@ -148,9 +153,4 @@ pub trait CmacCipher: SmallBlockSizeUser + BlockCipherEncrypt {
 impl<C> CmacCipher for C
 where
     Self: SmallBlockSizeUser + BlockCipherEncrypt,
-    Block<Self>: Dbl,
-{
-    fn dbl(block: Block<Self>) -> Block<Self> {
-        block.dbl()
-    }
-}
+    Block<S

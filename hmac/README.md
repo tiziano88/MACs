@@ -1,30 +1,26 @@
-# [RustCrypto]: HMAC
+s://img.shields.io/badge/rustc-1.85+-blue.svg
+[chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+[chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260044-MACs
 
-[![crate][crate-image]][crate-link]
-[![Docs][docs-image]][docs-link]
-[![Build Status][build-image]][build-link]
-![Apache2/MIT licensed][license-image]
-![Rust Version][rustc-image]
-[![Project Chat][chat-image]][chat-link]
+[//]: # (general links)
 
-Generic implementation of [Hash-based Message Authentication Code (HMAC)][HMAC].
+[RustCrypto]: https://github.com/RustCrypto
+[HMAC]: https://en.wikipedia.org/wiki/HMAC
+[`digest`]: https://docs.rs/digest
+[`sha2`]: https://docs.rs/sha2
+[`RustCrypto/hashes`]: https://github.com/RustCrypto/hashes
 
-To use it you will need a cryptographic hash function implementation which
-implements the [`digest`] crate traits. You can find compatible crates
-(e.g. [`sha2`]) in the [`RustCrypto/hashes`] repository.
-
-This crate provides four HMAC implementations: [`Hmac`], [`HmacReset`],
-[`SimpleHmac`], and [`SimpleHmacReset`].
-
-The first two types are buffered wrappers around block-level
-[`block_api::HmacCore`] and [`block_api::HmacResetCore`] types respectively.
-Internally they uses efficient state representation, but work only with
-hash functions which expose block-level API and consume blocks eagerly
-(e.g. they will not work with the BLAKE2 family of hash functions).
-
-On the other hand, [`SimpleHmac`] and [`SimpleHmacReset`] are a bit less
-efficient, but work with all hash functions which implement
-the [`Digest`] trait.
+[//]: # (intra-crate links)
+[`Reset`]: https://docs.rs/digest/latest/digest/trait.Reset.html
+[`Digest`]: https://docs.rs/digest/latest/digest/trait.Digest.html
+[`FixedOutputReset`]: https://docs.rs/digest/latest/digest/trait.FixedOutputReset.html
+[`Hmac`]: https://docs.rs/hmac/latest/hmac/struct.Hmac.html
+[`HmacReset`]: https://docs.rs/hmac/latest/hmac/struct.HmacReset.html
+[`SimpleHmac`]: https://docs.rs/hmac/latest/hmac/struct.SimpleHmac.html
+[`SimpleHmacReset`]: https://docs.rs/hmac/latest/hmac/struct.SimpleHmacReset.html
+[`block_api::HmacCore`]: https://docs.rs/hmac/latest/hmac/block_api/struct.HmacCore.html
+[`block_api::HmacResetCore`]: https://docs.rs/hmac/latest/hmac/block_api/struct.HmacResetCore.html
+t.
 
 [`Hmac`] and [`SimpleHmac`] do not support resetting MAC state (i.e. they
 do not implement the [`Reset`] and [`FixedOutputReset`] traits). Use
@@ -118,25 +114,4 @@ dual licensed as above, without any additional terms or conditions.
 [build-image]: https://github.com/RustCrypto/MACs/actions/workflows/hmac.yml/badge.svg
 [build-link]: https://github.com/RustCrypto/MACs/actions/workflows/hmac.yml
 [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
-[chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
-[chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260044-MACs
-
-[//]: # (general links)
-
-[RustCrypto]: https://github.com/RustCrypto
-[HMAC]: https://en.wikipedia.org/wiki/HMAC
-[`digest`]: https://docs.rs/digest
-[`sha2`]: https://docs.rs/sha2
-[`RustCrypto/hashes`]: https://github.com/RustCrypto/hashes
-
-[//]: # (intra-crate links)
-[`Reset`]: https://docs.rs/digest/latest/digest/trait.Reset.html
-[`Digest`]: https://docs.rs/digest/latest/digest/trait.Digest.html
-[`FixedOutputReset`]: https://docs.rs/digest/latest/digest/trait.FixedOutputReset.html
-[`Hmac`]: https://docs.rs/hmac/latest/hmac/struct.Hmac.html
-[`HmacReset`]: https://docs.rs/hmac/latest/hmac/struct.HmacReset.html
-[`SimpleHmac`]: https://docs.rs/hmac/latest/hmac/struct.SimpleHmac.html
-[`SimpleHmacReset`]: https://docs.rs/hmac/latest/hmac/struct.SimpleHmacReset.html
-[`block_api::HmacCore`]: https://docs.rs/hmac/latest/hmac/block_api/struct.HmacCore.html
-[`block_api::HmacResetCore`]: https://docs.rs/hmac/latest/hmac/block_api/struct.HmacResetCore.html
+[rustc-image]: http
