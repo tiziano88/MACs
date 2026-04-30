@@ -1,22 +1,31 @@
-use cipher::{BlockCipherEncBackend, BlockCipherEncClosure, BlockCipherEncrypt};
-use core::fmt;
-use digest::{
-    MacMarker, Output, OutputSizeUser, Reset,
-    array::{Array, ArraySize},
-    block_api::{
-        AlgorithmName, Block, BlockSizeUser, Buffer, BufferKindUser, FixedOutputCore, Lazy,
-        SmallBlockSizeUser, UpdateCore,
-    },
-    block_buffer::BlockSizes,
-    common::{InnerInit, InnerUser},
-};
+   fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("BeltMacCore { ... }")
+    }
+}
 
 #[cfg(feature = "zeroize")]
-use digest::zeroize::{Zeroize, ZeroizeOnDrop};
+impl<C> Drop for BeltMacCore<C>
+where
+    C: BlockCipherEncrypt + SmallBlockSizeUser,
+{
+    fn drop(&mut self) {
+        self.state.zeroize();
+    }
+}
 
-/// Generic core Belt MAC instance, which operates over blocks.
-#[derive(Clone)]
-pub struct BeltMacCore<C>
+#[cfg(feature = "zeroize")]
+impl<C> ZeroizeOnDrop for BeltMacCore<C> where
+    C: BlockCipherEncrypt + SmallBlockSizeUser + ZeroizeOnDrop
+{
+}
+
+#[inline(always)]
+fn xor<N: ArraySize>(buf: &mut Array<u8, N>, data: &Array<u8, N>) {
+    for i in 0..N::USIZE {
+        buf[i] ^= data[i];
+    }
+}
+acCore<C>
 where
     C: BlockCipherEncrypt + SmallBlockSizeUser,
 {
@@ -158,30 +167,4 @@ impl<C> fmt::Debug for BeltMacCore<C>
 where
     C: BlockCipherEncrypt + SmallBlockSizeUser,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("BeltMacCore { ... }")
-    }
-}
-
-#[cfg(feature = "zeroize")]
-impl<C> Drop for BeltMacCore<C>
-where
-    C: BlockCipherEncrypt + SmallBlockSizeUser,
-{
-    fn drop(&mut self) {
-        self.state.zeroize();
-    }
-}
-
-#[cfg(feature = "zeroize")]
-impl<C> ZeroizeOnDrop for BeltMacCore<C> where
-    C: BlockCipherEncrypt + SmallBlockSizeUser + ZeroizeOnDrop
-{
-}
-
-#[inline(always)]
-fn xor<N: ArraySize>(buf: &mut Array<u8, N>, data: &Array<u8, N>) {
-    for i in 0..N::USIZE {
-        buf[i] ^= data[i];
-    }
-}
+ 

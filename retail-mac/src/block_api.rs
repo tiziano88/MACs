@@ -1,51 +1,54 @@
-use cipher::{
-    BlockCipherDecrypt, BlockCipherEncBackend, BlockCipherEncClosure, BlockCipherEncrypt,
-    InvalidLength, KeySizeUser,
-};
-use core::{fmt, ops::Mul};
-use digest::{
-    Key, KeyInit, MacMarker, Output, OutputSizeUser, Reset,
-    array::{Array, ArraySize},
-    block_api::{
-        AlgorithmName, Block, BlockSizeUser, Buffer, BufferKindUser, Eager, FixedOutputCore,
-        SmallBlockSizeUser, UpdateCore,
-    },
-    block_buffer::BlockSizes,
-    typenum::{Prod, U2},
-};
+ cipher_prime.decrypt_block(state);
+        cipher.encrypt_block(state);
+        out.copy_from_slice(state);
+    }
+}
+
+impl<C> AlgorithmName for RetailMacCore<C>
+where
+    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt + AlgorithmName,
+{
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("RetailMac<")?;
+        <C as AlgorithmName>::write_alg_name(f)?;
+        f.write_str(">")
+    }
+}
+
+impl<C> fmt::Debug for RetailMacCore<C>
+where
+    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt + AlgorithmName,
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("RetailMacCore<")?;
+        <C as AlgorithmName>::write_alg_name(f)?;
+        f.write_str("> { ... }")
+    }
+}
 
 #[cfg(feature = "zeroize")]
-use cipher::zeroize::{Zeroize, ZeroizeOnDrop};
-
-/// Generic core Retail MAC instance, which operates over blocks.
-#[derive(Clone)]
-pub struct RetailMacCore<C>
+impl<C> Drop for RetailMacCore<C>
 where
     C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt,
 {
-    cipher: C,
-    cipher_prime: C,
-    state: Block<C>,
+    fn drop(&mut self) {
+        self.state.zeroize();
+    }
 }
 
-impl<C> BlockSizeUser for RetailMacCore<C>
-where
-    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt,
+#[cfg(feature = "zeroize")]
+impl<C> ZeroizeOnDrop for RetailMacCore<C> where
+    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt + ZeroizeOnDrop
 {
-    type BlockSize = C::BlockSize;
 }
 
-impl<C> OutputSizeUser for RetailMacCore<C>
-where
-    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt,
-{
-    type OutputSize = C::BlockSize;
+#[inline(always)]
+fn xor<N: ArraySize>(buf: &mut Array<u8, N>, data: &Array<u8, N>) {
+    for i in 0..N::USIZE {
+        buf[i] ^= data[i];
+    }
 }
-
-impl<C> KeySizeUser for RetailMacCore<C>
-where
-    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt,
-    <C as SmallBlockSizeUser>::_BlockSize: Mul<U2>,
+: Mul<U2>,
     Prod<<C as SmallBlockSizeUser>::_BlockSize, U2>: ArraySize,
 {
     type KeySize = Prod<<C as SmallBlockSizeUser>::_BlockSize, U2>;
@@ -142,53 +145,4 @@ where
             xor(state, &buffer.pad_with_zeros());
             cipher.encrypt_block(state);
         }
-        cipher_prime.decrypt_block(state);
-        cipher.encrypt_block(state);
-        out.copy_from_slice(state);
-    }
-}
-
-impl<C> AlgorithmName for RetailMacCore<C>
-where
-    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt + AlgorithmName,
-{
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("RetailMac<")?;
-        <C as AlgorithmName>::write_alg_name(f)?;
-        f.write_str(">")
-    }
-}
-
-impl<C> fmt::Debug for RetailMacCore<C>
-where
-    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt + AlgorithmName,
-{
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("RetailMacCore<")?;
-        <C as AlgorithmName>::write_alg_name(f)?;
-        f.write_str("> { ... }")
-    }
-}
-
-#[cfg(feature = "zeroize")]
-impl<C> Drop for RetailMacCore<C>
-where
-    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt,
-{
-    fn drop(&mut self) {
-        self.state.zeroize();
-    }
-}
-
-#[cfg(feature = "zeroize")]
-impl<C> ZeroizeOnDrop for RetailMacCore<C> where
-    C: BlockCipherEncrypt + SmallBlockSizeUser + BlockCipherDecrypt + ZeroizeOnDrop
-{
-}
-
-#[inline(always)]
-fn xor<N: ArraySize>(buf: &mut Array<u8, N>, data: &Array<u8, N>) {
-    for i in 0..N::USIZE {
-        buf[i] ^= data[i];
-    }
-}
+       
