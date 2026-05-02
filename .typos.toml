@@ -1,9 +1,0 @@
-[files]
-extend-exclude = [
-    ".git/"
-]
-
-[default.extend-words]
-"GOST" = "GOST"
-"DAA" = "DAA"
-"EDE" = "EDE"
