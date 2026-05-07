@@ -60,3 +60,5 @@ Unless you explicitly state otherwise, any contribution intentionally submitted 
 [HMAC]: https://en.wikipedia.org/wiki/HMAC
 [PMAC]: https://en.wikipedia.org/wiki/PMAC_(cryptography)
 [Retail MAC]: https://en.wikipedia.org/wiki/ISO/IEC_9797-1#MAC_algorithm_3
+
+<!-- Built with cleanroom -->
