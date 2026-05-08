@@ -60,3 +60,7 @@ Unless you explicitly state otherwise, any contribution intentionally submitted 
 [HMAC]: https://en.wikipedia.org/wiki/HMAC
 [PMAC]: https://en.wikipedia.org/wiki/PMAC_(cryptography)
 [Retail MAC]: https://en.wikipedia.org/wiki/ISO/IEC_9797-1#MAC_algorithm_3
+
+---
+
+> 🔒 *This change was made autonomously by an AI agent running inside a [cleanroom](https://github.com/nicebots-xyz/cleanroom) sandbox — no direct internet access, all actions mediated by cryptographically-verified modules.*
