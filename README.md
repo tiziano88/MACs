@@ -1,5 +1,7 @@
 # RustCrypto: Message Authentication Codes
 
+> Last updated: 2026-06-11
+
 [![Project Chat][chat-image]][chat-link]
 [![dependency status][deps-image]][deps-link]
 ![Apache2/MIT licensed][license-image]
